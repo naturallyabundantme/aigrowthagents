@@ -1,0 +1,82 @@
+import { Button } from "@/components/ui/button";
+
+const heroImage =
+  "https://vibe.filesafe.space/1796180116530588750/assets/bf5a6ce5-f0d1-4d00-b2d0-3474169fbfbb.png";
+
+/**
+ * Scroll to the booking section. Kept here so every CTA routes to the same
+ * target — the Agent Diagnostic booking form.
+ */
+export function scrollToBooking() {
+  if (typeof document !== "undefined") {
+    const el = document.getElementById("book-audit");
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+export function HeroSection() {
+  return (
+    <section className="relative overflow-hidden bg-foreground text-background">
+      {/* Background image with gradient scrim for legibility */}
+      <div className="absolute inset-0">
+        <img
+          src={heroImage}
+          alt=""
+          aria-hidden="true"
+          className="h-full w-full object-cover opacity-60"
+          loading="eager"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-foreground via-foreground/85 to-foreground/40" />
+      </div>
+
+      <div className="relative mx-auto flex max-w-7xl flex-col items-start gap-8 px-6 py-24 md:py-36 lg:px-10">
+        <span className="inline-flex items-center gap-2 rounded-full border border-brand/40 bg-brand/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-brand">
+          <span className="h-1.5 w-1.5 rounded-full bg-brand" />
+          Growth Monster — AI Growth Agents
+        </span>
+
+        <div className="max-w-3xl">
+          <h1 className="font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
+            Your whole team,{" "}
+            <span className="text-brand">supercharged</span> by AI agents —
+            managed end-to-end.
+          </h1>
+          <p className="mt-6 max-w-2xl text-lg text-background/80 md:text-xl">
+            We set up personal assistant agents and business agents for your
+            team, wire up every automation, then manage them with human
+            fact-checkers and approvals — so your AI actually works, stays
+            high quality, and costs less than you think.
+          </p>
+        </div>
+
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <Button
+            size="lg"
+            onClick={scrollToBooking}
+            className="bg-brand text-brand-foreground hover:bg-brand-glow h-12 rounded-lg px-8 text-base font-bold shadow-lg shadow-brand/20"
+          >
+            Book Your Free Agent Audit →
+          </Button>
+          <span className="text-sm text-background/60">
+            A 30-minute Agent Diagnostic session. No card, no commitment.
+          </span>
+        </div>
+
+        <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-background/70">
+          <Stat label="Human-in-the-loop" value="100%" />
+          <Stat label="Average task time saved" value="11+ hrs/wk" />
+          <Stat label="Agents deployed from" value="Week 1" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Stat({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="flex items-center gap-2">
+      <span className="font-display text-lg font-bold text-brand">{value}</span>
+      <span className="text-background/60">{label}</span>
+    </div>
+  );
+}

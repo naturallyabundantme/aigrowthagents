@@ -1,0 +1,38 @@
+import { scrollToBooking } from "./hero";
+
+export function Navbar() {
+  return (
+    <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10">
+        <a href="#top" className="flex items-center gap-2">
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand font-display text-lg font-black text-brand-foreground">
+            GM
+          </span>
+          <span className="font-display text-lg font-bold tracking-tight text-foreground">
+            Growth Monster
+          </span>
+        </a>
+        <nav className="hidden items-center gap-8 md:flex">
+          <a href="#how-it-works" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
+            How it works
+          </a>
+          <a href="#agents" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
+            Agents
+          </a>
+          <a href="#pricing" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
+            Pricing
+          </a>
+          <a href="#faq" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
+            FAQ
+          </a>
+        </nav>
+        <button
+          onClick={scrollToBooking}
+          className="rounded-lg bg-brand px-5 py-2.5 text-sm font-bold text-brand-foreground transition-colors hover:bg-brand-glow"
+        >
+          Book Agent Audit
+        </button>
+      </div>
+    </header>
+  );
+}

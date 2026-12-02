@@ -1,24 +1,64 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Navbar } from "@/components/landing/navbar";
+import { HeroSection } from "@/components/landing/hero";
+import { ProblemSection } from "@/components/landing/problem";
+import { HowItWorksSection } from "@/components/landing/how-it-works";
+import { AgentTypesSection } from "@/components/landing/agent-types";
+import { QualitySection } from "@/components/landing/quality";
+import { TokenCostSection } from "@/components/landing/token-cost";
+import { PricingSection } from "@/components/landing/pricing";
+import { FaqSection } from "@/components/landing/faq";
+import { BookingSection } from "@/components/landing/booking";
+import { Footer } from "@/components/landing/footer";
+import { StickyCta } from "@/components/landing/sticky-cta";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "AI Growth Agents — Managed AI for Teams | Growth Monster" },
+      {
+        name: "description",
+        content:
+          "Growth Monster sets up and manages AI agents for your team — personal assistant agents and business automations, built and run with human fact-checkers, approvals, and token-cost management on a simple monthly subscription. Book your free Agent Audit.",
+      },
+      {
+        property: "og:title",
+        content: "AI Growth Agents — Managed AI for Teams | Growth Monster",
+      },
+      {
+        property: "og:description",
+        content:
+          "We set up, run, and manage AI agents for your team — with human fact-checkers, approvals, and token-cost control. Book your free Agent Audit.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-vibe-blank-page-placeholder="REMOVE_THIS"
-        src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjAwIDIwMCI+PHJlY3Qgd2lkdGg9IjIwMCIgaGVpZ2h0PSIyMDAiIHJ4PSIyNCIgZmlsbD0iI2YxZWZlNyIvPjxwYXRoIGQ9Ik0xMDAgNjR2NzJNNjQgMTAwaDcyIiBzdHJva2U9IiNjOWM0YjUiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+"
-        alt="Your app will live here!"
-      />
+    <div id="top" className="min-h-screen bg-background">
+      <Navbar />
+      <main>
+        <HeroSection />
+        <div id="how-it-works">
+          <ProblemSection />
+          <HowItWorksSection />
+        </div>
+        <div id="agents">
+          <AgentTypesSection />
+          <QualitySection />
+          <TokenCostSection />
+        </div>
+        <PricingSection />
+        <FaqSection />
+        <BookingSection />
+      </main>
+      <Footer />
+      <StickyCta />
+      <div className="h-16 md:hidden" />
     </div>
   );
 }
