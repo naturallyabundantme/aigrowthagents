@@ -60,22 +60,13 @@ export function HowItWorksSection() {
                 <div className="absolute top-8 left-0 hidden h-px w-full bg-gradient-to-r from-border to-transparent lg:block" />
               )}
               <div className="relative flex flex-col rounded-3xl border border-border bg-background p-8">
-                <span className="font-display text-5xl font-black text-brand">
-                  {s.num}
-                </span>
-                <h3 className="mt-4 font-display text-2xl font-bold text-foreground">
-                  {s.title}
-                </h3>
+                <span className="font-display text-5xl font-black text-brand">{s.num}</span>
+                <h3 className="mt-4 font-display text-2xl font-bold text-foreground">{s.title}</h3>
                 <p className="mt-1 text-sm font-semibold text-brand">{s.tagline}</p>
-                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                  {s.body}
-                </p>
+                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{s.body}</p>
                 <ul className="mt-6 space-y-2.5">
                   {s.points.map((pt) => (
-                    <li
-                      key={pt}
-                      className="flex items-start gap-2.5 text-sm text-foreground"
-                    >
+                    <li key={pt} className="flex items-start gap-2.5 text-sm text-foreground">
                       <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand/15 text-xs font-bold text-brand">
                         ✓
                       </span>

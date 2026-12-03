@@ -11,10 +11,9 @@ export function TokenCostSection() {
               The part nobody else talks about.
             </h3>
             <p className="mt-5 text-muted-foreground">
-              AI spend is a utility bill. Left unwatched, it creeps up — a
-              chatty agent here, a redundant call there, until you're paying
-              triple what you should. We treat your token spend like it's our
-              money, because on a managed plan, it is.
+              AI spend is a utility bill. Left unwatched, it creeps up — a chatty agent here, a
+              redundant call there, until you're paying triple what you should. We treat your token
+              spend like it's our money, because on a managed plan, it is.
             </p>
 
             <div className="mt-8 grid grid-cols-2 gap-4">

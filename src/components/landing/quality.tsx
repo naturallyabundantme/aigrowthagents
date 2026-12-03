@@ -14,10 +14,9 @@ export function QualitySection() {
               Human-in-the-loop, every time.
             </h2>
             <p className="mt-6 text-lg text-background/75">
-              AI is fast. It's not careful. So every agent we run has a real
-              human fact-checker in the loop — approving key outputs,
-              catching the hallucinations, and keeping your brand voice intact.
-              You get the speed of AI with the judgement of a person who cares.
+              AI is fast. It's not careful. So every agent we run has a real human fact-checker in
+              the loop — approving key outputs, catching the hallucinations, and keeping your brand
+              voice intact. You get the speed of AI with the judgement of a person who cares.
             </p>
 
             <div className="mt-10 space-y-6">
@@ -81,15 +80,7 @@ export function QualitySection() {
   );
 }
 
-function Promise({
-  step,
-  title,
-  body,
-}: {
-  step: string;
-  title: string;
-  body: string;
-}) {
+function Promise({ step, title, body }: { step: string; title: string; body: string }) {
   return (
     <div className="flex gap-5">
       <div className="flex flex-col items-center">
@@ -99,12 +90,8 @@ function Promise({
         <div className="mt-2 w-px flex-1 bg-background/15 last:hidden" />
       </div>
       <div className="pb-2">
-        <span className="text-xs font-bold uppercase tracking-wider text-brand">
-          {step}
-        </span>
-        <h4 className="mt-1 font-display text-lg font-bold text-background">
-          {title}
-        </h4>
+        <span className="text-xs font-bold uppercase tracking-wider text-brand">{step}</span>
+        <h4 className="mt-1 font-display text-lg font-bold text-background">{title}</h4>
         <p className="mt-2 text-sm text-background/65">{body}</p>
       </div>
     </div>

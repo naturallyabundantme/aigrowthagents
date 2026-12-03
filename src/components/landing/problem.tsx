@@ -48,8 +48,8 @@ export function ProblemSection() {
             <span className="text-muted-foreground">You have a management problem.</span>
           </h2>
           <p className="mt-6 text-lg text-muted-foreground">
-            The technology works. What's missing is someone to build it
-            properly, keep it honest, and run it like it's theirs.
+            The technology works. What's missing is someone to build it properly, keep it honest,
+            and run it like it's theirs.
           </p>
         </div>
 
@@ -62,12 +62,8 @@ export function ProblemSection() {
               <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand/10 text-2xl">
                 {p.icon}
               </div>
-              <h3 className="mt-5 font-display text-lg font-bold text-foreground">
-                {p.title}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                {p.body}
-              </p>
+              <h3 className="mt-5 font-display text-lg font-bold text-foreground">{p.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{p.body}</p>
             </div>
           ))}
         </div>

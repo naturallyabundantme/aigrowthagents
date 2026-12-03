@@ -37,15 +37,13 @@ export function HeroSection() {
 
         <div className="max-w-3xl">
           <h1 className="font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
-            Your whole team,{" "}
-            <span className="text-brand">supercharged</span> by AI agents —
-            managed end-to-end.
+            Your whole team, <span className="text-brand">supercharged</span> by AI agents — managed
+            end-to-end.
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-background/80 md:text-xl">
-            We set up personal assistant agents and business agents for your
-            team, wire up every automation, then manage them with human
-            fact-checkers and approvals — so your AI actually works, stays
-            high quality, and costs less than you think.
+            We set up personal assistant agents and business agents for your team, wire up every
+            automation, then manage them with human fact-checkers and approvals — so your AI
+            actually works, stays high quality, and costs less than you think.
           </p>
         </div>
 

@@ -1,32 +1,150 @@
-import { useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import {
+  AUDIT_CALENDAR_ID,
+  AUDIT_LOCATION_ID,
+  CUSTOM_FIELD_TEAM_SIZE,
+  CUSTOM_FIELD_TOOLS,
+  fetchCalendarFreeSlots,
+  formatSlotLabel,
+  submitCalendarBooking,
+  type FreeSlotsResponse,
+} from "@/lib/booking";
+
+const TEAM_SIZES = ["Just me", "2–10", "11–50", "51–200", "200+"];
+
+// Build the list of the next 14 days (from today) for the date selector.
+function buildDayOptions(): { key: string; label: string; value: number }[] {
+  const days: { key: string; label: string; value: number }[] = [];
+  const fmt = new Intl.DateTimeFormat("en-AU", {
+    weekday: "short",
+    day: "2-digit",
+    month: "2-digit",
+  });
+  const fmtFull = new Intl.DateTimeFormat("en-AU", {
+    weekday: "short",
+    day: "2-digit",
+    month: "2-digit",
+  });
+  const fmtKey = new Intl.DateTimeFormat("en-CA", {
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  });
+
+  for (let i = 0; i < 14; i++) {
+    const d = new Date();
+    d.setHours(0, 0, 0, 0);
+    d.setDate(d.getDate() + i);
+    days.push({
+      key: fmtKey.format(d),
+      label: `${fmt.format(d)} (${fmtFull.format(d)})`,
+      value: d.getTime(),
+    });
+  }
+  return days;
+}
 
 export function BookingSection() {
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [loadingSlots, setLoadingSlots] = useState(false);
+  const [slotsError, setSlotsError] = useState<string | null>(null);
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  const dayOptions = useMemo(buildDayOptions, []);
+  const [selectedDayKey, setSelectedDayKey] = useState<string>(() => dayOptions[0]?.key ?? "");
+  const [selectedSlot, setSelectedSlot] = useState<string | null>(null);
+
+  const [allSlots, setAllSlots] = useState<FreeSlotsResponse>({});
+
+  const selectedDay = dayOptions.find((d) => d.key === selectedDayKey);
+
+  // Fetch availability for the 14-day window on mount.
+  const loadAvailability = useCallback(async () => {
+    setLoadingSlots(true);
+    setSlotsError(null);
+    try {
+      const firstDay = dayOptions[0];
+      const lastDay = dayOptions[dayOptions.length - 1];
+      if (!firstDay || !lastDay) return;
+      const start = firstDay.value;
+      const end = lastDay.value + 24 * 60 * 60 * 1000;
+      const data = await fetchCalendarFreeSlots(AUDIT_CALENDAR_ID, start, end);
+      setAllSlots(data);
+    } catch {
+      setSlotsError(
+        "We couldn't load live availability right now — you can still request a session below and we'll confirm by email.",
+      );
+    } finally {
+      setLoadingSlots(false);
+    }
+  }, [dayOptions]);
+
+  useEffect(() => {
+    void loadAvailability();
+  }, [loadAvailability]);
+
+  // Reset selected slot when the day changes.
+  useEffect(() => {
+    setSelectedSlot(null);
+  }, [selectedDayKey]);
+
+  const daySlots = useMemo(() => {
+    const entry = allSlots[selectedDayKey];
+    return entry?.slots ?? [];
+  }, [allSlots, selectedDayKey]);
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const data = new FormData(form);
-    const name = String(data.get("name") || "").trim();
+    const fullName = String(data.get("name") || "").trim();
     const email = String(data.get("email") || "").trim();
+    const phone = String(data.get("phone") || "").trim();
     const teamSize = String(data.get("teamSize") || "");
     const tools = String(data.get("tools") || "").trim();
-    if (!name || !email) {
+
+    if (!fullName || !email) {
       toast.error("Please add your name and email so we can confirm your slot.");
       return;
     }
-    setSubmitted(true);
-    toast.success("Audit request received — we'll be in touch within one business day.");
-    form.reset();
+    if (!selectedSlot) {
+      toast.error("Please pick an available time slot.");
+      return;
+    }
+
+    const parts = fullName.split(/\s+/);
+    const firstName = parts[0] ?? fullName;
+    const lastName = parts.slice(1).join(" ") || firstName;
+
+    setSubmitting(true);
+    try {
+      await submitCalendarBooking({
+        locationId: AUDIT_LOCATION_ID,
+        calendarId: AUDIT_CALENDAR_ID,
+        firstName,
+        lastName,
+        email,
+        phone,
+        selectedSlot,
+        customFields: [
+          ...(teamSize ? [{ id: CUSTOM_FIELD_TEAM_SIZE, field_value: teamSize }] : []),
+          ...(tools ? [{ id: CUSTOM_FIELD_TOOLS, field_value: tools }] : []),
+        ],
+      });
+      setSubmitted(true);
+      toast.success("Audit booked — check your email for confirmation.");
+      form.reset();
+    } catch {
+      toast.error("Something went wrong booking the slot. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
-    <section
-      id="book-audit"
-      className="relative overflow-hidden bg-foreground text-background"
-    >
+    <section id="book-audit" className="relative overflow-hidden bg-foreground text-background">
       <div className="absolute inset-0 bg-gradient-to-br from-foreground via-foreground to-brand/10" />
       <div className="relative mx-auto grid max-w-7xl gap-12 px-6 py-24 md:py-32 lg:grid-cols-2 lg:px-10">
         {/* Copy */}
@@ -40,9 +158,8 @@ export function BookingSection() {
             Agent Diagnostic.
           </h2>
           <p className="mt-6 max-w-md text-lg text-background/75">
-            A 30-minute needs analysis. We map your workflows, find your quick
-            wins, and tell you exactly which agents will move the needle — no
-            pressure, no jargon, no obligation.
+            A 30-minute needs analysis. We map your workflows, find your quick wins, and tell you
+            exactly which agents will move the needle — no pressure, no jargon, no obligation.
           </p>
 
           <ul className="mt-8 space-y-4">
@@ -63,8 +180,8 @@ export function BookingSection() {
 
           <div className="mt-10 rounded-2xl border border-background/15 bg-background/5 p-5">
             <p className="text-sm text-background/60">
-              <span className="font-bold text-brand">No card required.</span>{" "}
-              If we're not the right fit, you still walk away with a roadmap.
+              <span className="font-bold text-brand">No card required.</span> If we're not the right
+              fit, you still walk away with a roadmap.
             </p>
           </div>
         </div>
@@ -76,22 +193,79 @@ export function BookingSection() {
               <div className="flex h-16 w-16 items-center justify-center rounded-full bg-brand text-3xl">
                 ✓
               </div>
-              <h3 className="mt-6 font-display text-2xl font-bold">
-                You're on the list.
-              </h3>
+              <h3 className="mt-6 font-display text-2xl font-bold">You're booked in.</h3>
               <p className="mt-3 text-muted-foreground">
-                We've received your audit request and will reach out within
-                one business day to lock in your 30-minute session.
+                We've sent a confirmation to your email with the calendar invite for your 30-minute
+                Agent Diagnostic. Talk soon.
               </p>
             </div>
           ) : (
             <>
-              <h3 className="font-display text-xl font-bold">
-                Claim your Agent Audit
-              </h3>
+              <h3 className="font-display text-xl font-bold">Claim your Agent Audit</h3>
               <p className="mt-2 text-sm text-muted-foreground">
-                Takes 60 seconds. We'll confirm by email.
+                Pick a time that suits — live availability below.
               </p>
+
+              {/* Availability — date + slot */}
+              <div className="mt-6 space-y-4">
+                <div>
+                  <label className="mb-1.5 block text-sm font-medium text-foreground">
+                    Select a day
+                  </label>
+                  <select
+                    value={selectedDayKey}
+                    onChange={(e) => setSelectedDayKey(e.target.value)}
+                    className="h-11 w-full rounded-lg border border-input bg-background px-3 text-sm text-foreground outline-none focus:ring-2 focus:ring-brand"
+                  >
+                    {dayOptions.map((d) => (
+                      <option key={d.key} value={d.key}>
+                        {d.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="mb-1.5 block text-sm font-medium text-foreground">
+                    Available times
+                  </label>
+                  {loadingSlots ? (
+                    <div className="rounded-lg border border-dashed border-input bg-muted/30 px-3 py-4 text-sm text-muted-foreground">
+                      Loading available times…
+                    </div>
+                  ) : slotsError ? (
+                    <div className="rounded-lg border border-dashed border-input bg-muted/30 px-3 py-3 text-xs text-muted-foreground">
+                      {slotsError}
+                    </div>
+                  ) : daySlots.length === 0 ? (
+                    <div className="rounded-lg border border-dashed border-input bg-muted/30 px-3 py-4 text-sm text-muted-foreground">
+                      No free slots that day — try another day above.
+                    </div>
+                  ) : (
+                    <div className="grid max-h-44 grid-cols-3 gap-2 overflow-y-auto pr-1">
+                      {daySlots.map((slot) => {
+                        const active = slot === selectedSlot;
+                        return (
+                          <button
+                            type="button"
+                            key={slot}
+                            onClick={() => setSelectedSlot(slot)}
+                            className={
+                              "h-9 rounded-lg border text-xs font-semibold transition-colors " +
+                              (active
+                                ? "border-brand bg-brand text-brand-foreground"
+                                : "border-input bg-background text-foreground hover:border-brand")
+                            }
+                          >
+                            {formatSlotLabel(slot)}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              </div>
+
               <form onSubmit={handleSubmit} className="mt-6 space-y-4">
                 <Field label="Your name" name="name" placeholder="Jordan Smith" />
                 <Field
@@ -99,6 +273,12 @@ export function BookingSection() {
                   name="email"
                   type="email"
                   placeholder="jordan@yourcompany.com.au"
+                />
+                <Field
+                  label="Phone (so we can confirm)"
+                  name="phone"
+                  type="tel"
+                  placeholder="04xx xxx xxx"
                 />
                 <div>
                   <label className="mb-1.5 block text-sm font-medium text-foreground">
@@ -109,12 +289,12 @@ export function BookingSection() {
                     className="h-11 w-full rounded-lg border border-input bg-background px-3 text-sm text-foreground outline-none focus:ring-2 focus:ring-brand"
                     defaultValue=""
                   >
-                    <option value="" disabled>Select…</option>
-                    <option>Just me</option>
-                    <option>2–10</option>
-                    <option>11–50</option>
-                    <option>51–200</option>
-                    <option>200+</option>
+                    <option value="" disabled>
+                      Select…
+                    </option>
+                    {TEAM_SIZES.map((t) => (
+                      <option key={t}>{t}</option>
+                    ))}
                   </select>
                 </div>
                 <Field
@@ -125,9 +305,14 @@ export function BookingSection() {
                 <Button
                   type="submit"
                   size="lg"
-                  className="mt-2 h-12 w-full rounded-lg bg-brand text-base font-bold text-brand-foreground hover:bg-brand-glow"
+                  disabled={submitting || !selectedSlot}
+                  className="mt-2 h-12 w-full rounded-lg bg-brand text-base font-bold text-brand-foreground hover:bg-brand-glow disabled:opacity-60"
                 >
-                  Book my Agent Audit →
+                  {submitting
+                    ? "Booking…"
+                    : selectedSlot
+                      ? `Book my Agent Audit — ${formatSlotLabel(selectedSlot)}`
+                      : "Pick a time above to book"}
                 </Button>
                 <p className="pt-2 text-center text-xs text-muted-foreground">
                   We'll only use your details to arrange the audit. No spam.
@@ -154,9 +339,7 @@ function Field({
 }) {
   return (
     <div>
-      <label className="mb-1.5 block text-sm font-medium text-foreground">
-        {label}
-      </label>
+      <label className="mb-1.5 block text-sm font-medium text-foreground">{label}</label>
       <input
         type={type}
         name={name}

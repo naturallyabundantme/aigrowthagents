@@ -44,22 +44,22 @@ const faqs = [
 
 const objections = [
   {
-    fear: "\"AI feels risky — I've been burned before.\"",
+    fear: '"AI feels risky — I\'ve been burned before."',
     answer:
       "Fair. That's why every output is human-checked before it ships and you set the approval thresholds. You're never one bad automation away from embarrassment.",
   },
   {
-    fear: "\"I don't have time to set all this up.\"",
+    fear: '"I don\'t have time to set all this up."',
     answer:
       "You don't. We do. The entire point of a managed plan is that you don't lift a finger beyond telling us what you want done.",
   },
   {
-    fear: "\"I don't know which agents I actually need.\"",
+    fear: '"I don\'t know which agents I actually need."',
     answer:
       "That's what the Agent Audit solves. You'll leave it knowing exactly which agents earn their keep in your business — no guessing, no overspend.",
   },
   {
-    fear: "\"What if it's too expensive?\"",
+    fear: '"What if it\'s too expensive?"',
     answer:
       "Most clients save more in reclaimed hours than the subscription costs — often within the first month. And with token costs managed for you, there are no surprise bills pushing the price up.",
   },
@@ -81,16 +81,9 @@ export function FaqSection() {
         {/* Objection handling */}
         <div className="mt-16 grid gap-6 sm:grid-cols-2">
           {objections.map((o) => (
-            <div
-              key={o.fear}
-              className="rounded-2xl border border-border bg-background p-6"
-            >
-              <p className="font-display text-lg font-bold text-foreground">
-                {o.fear}
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                {o.answer}
-              </p>
+            <div key={o.fear} className="rounded-2xl border border-border bg-background p-6">
+              <p className="font-display text-lg font-bold text-foreground">{o.fear}</p>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{o.answer}</p>
             </div>
           ))}
         </div>
@@ -110,9 +103,7 @@ export function FaqSection() {
                 <AccordionTrigger className="font-display text-base font-semibold text-foreground hover:no-underline">
                   {f.q}
                 </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground">
-                  {f.a}
-                </AccordionContent>
+                <AccordionContent className="text-muted-foreground">{f.a}</AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>

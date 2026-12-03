@@ -28,8 +28,8 @@ export function AgentTypesSection() {
               </h3>
             </div>
             <p className="mt-5 text-muted-foreground">
-              An AI assistant for each team member — their own chief of staff
-              that learns how they work and takes the busywork off their desk.
+              An AI assistant for each team member — their own chief of staff that learns how they
+              work and takes the busywork off their desk.
             </p>
             <ul className="mt-6 space-y-3">
               {[
@@ -60,8 +60,8 @@ export function AgentTypesSection() {
               </h3>
             </div>
             <p className="mt-5 text-muted-foreground">
-              Shared agents that run the business — the automations that touch
-              multiple people, tools, and workflows across your operation.
+              Shared agents that run the business — the automations that touch multiple people,
+              tools, and workflows across your operation.
             </p>
             <ul className="mt-6 space-y-3">
               {[

@@ -13,16 +13,28 @@ export function Navbar() {
           </span>
         </a>
         <nav className="hidden items-center gap-8 md:flex">
-          <a href="#how-it-works" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
+          <a
+            href="#how-it-works"
+            className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+          >
             How it works
           </a>
-          <a href="#agents" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
+          <a
+            href="#agents"
+            className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+          >
             Agents
           </a>
-          <a href="#pricing" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
+          <a
+            href="#pricing"
+            className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+          >
             Pricing
           </a>
-          <a href="#faq" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
+          <a
+            href="#faq"
+            className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+          >
             FAQ
           </a>
         </nav>

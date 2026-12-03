@@ -65,9 +65,8 @@ export function PricingSection() {
             <span className="text-muted-foreground">Everything managed for you.</span>
           </h2>
           <p className="mt-6 text-lg text-muted-foreground">
-            No per-agent fees. No surprise token bills. Just a flat monthly
-            rate that covers building, running, and optimising your entire AI
-            operation. Prices in AUD ex GST.
+            No per-agent fees. No surprise token bills. Just a flat monthly rate that covers
+            building, running, and optimising your entire AI operation. Prices in AUD ex GST.
           </p>
         </div>
 
@@ -87,18 +86,14 @@ export function PricingSection() {
                   Most popular
                 </span>
               )}
-              <h3 className="font-display text-xl font-bold text-foreground">
-                {p.name}
-              </h3>
+              <h3 className="font-display text-xl font-bold text-foreground">{p.name}</h3>
               <p className="mt-1 text-sm text-muted-foreground">{p.tagline}</p>
               <div className="mt-6 flex items-end gap-1">
                 <span className="font-display text-4xl font-black text-foreground">
                   {p.price === "Custom" ? "Custom" : `$${p.price}`}
                 </span>
                 {p.cadence && (
-                  <span className="pb-1 text-sm text-muted-foreground">
-                    {p.cadence}
-                  </span>
+                  <span className="pb-1 text-sm text-muted-foreground">{p.cadence}</span>
                 )}
               </div>
 
@@ -130,8 +125,8 @@ export function PricingSection() {
         </div>
 
         <p className="mt-10 text-center text-sm text-muted-foreground">
-          Not sure which plan? The Agent Audit answers that for you — we'll
-          recommend the right fit based on your actual workflows.
+          Not sure which plan? The Agent Audit answers that for you — we'll recommend the right fit
+          based on your actual workflows.
         </p>
       </div>
     </section>
