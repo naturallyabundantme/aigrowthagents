@@ -8,11 +8,16 @@ export function Navbar() {
         <a href="#top" className="flex items-center gap-3">
           <img
             src={WAVING_MONSTER_LOGO_URL}
-            alt="Growth Monster"
+            alt="AI Growth Agents by Growth Monster"
             className="h-10 w-10 rounded-full object-cover ring-2 ring-brand/60"
           />
-          <span className="font-display text-lg font-bold tracking-tight text-foreground">
-            Growth Monster
+          <span className="flex flex-col leading-none">
+            <span className="font-display text-base font-bold tracking-tight text-foreground">
+              AI Growth Agents
+            </span>
+            <span className="mt-0.5 text-[11px] font-medium text-muted-foreground">
+              by Growth Monster
+            </span>
           </span>
         </a>
         <nav className="hidden items-center gap-8 md:flex">
