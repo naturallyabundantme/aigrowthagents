@@ -6,7 +6,7 @@ const steps = [
     num: "01",
     title: "Diagnose",
     tagline: "Your Agent Audit session",
-    body: "We run a 60-minute Agent Diagnostic — a proper needs analysis. We map your workflows, find where AI saves the most time, and spot the quick wins. You leave with a clear picture of what's possible, whether or not you sign on.",
+    body: "We run a 60-minute Agent Diagnostic — a proper needs analysis. We map your workflows, find where AI and automation save the most time, and spot the quick wins. You leave with a clear picture of what's possible, whether or not you sign on.",
     points: [
       "Workflow audit across your tools",
       "Honest ROI estimate per agent",
@@ -17,7 +17,7 @@ const steps = [
     num: "02",
     title: "Build",
     tagline: "Your agents, set up right",
-    body: "We design and deploy your personal assistant agents and team/business agents — connected to your CRM, inbox, docs, and calendar. Every agent is built for your business, not a generic template.",
+    body: "We design and deploy your personal assistant agents and team/business agents — connected to your CRM, inbox, docs, and calendar. Every agent and automation is built for your business, not a generic template.",
     points: [
       "Personal assistant + business agents",
       "Connected to your existing stack",
@@ -28,10 +28,10 @@ const steps = [
     num: "03",
     title: "Manage",
     tagline: "Ongoing, done-for-you",
-    body: "This is where most providers ghost. We keep running your agents — monitoring quality, managing token costs, updating prompts, and adding new automations as your business grows. You get a team that owns the outcome, not a one-off build.",
+    body: "This is where most providers ghost. We keep running your agents and automations — monitoring quality, updating prompts, fixing broken connections, and adding new automations as your business grows. You get a team that owns the outcome, not a one-off build.",
     points: [
       "Human fact-checkers on every output",
-      "Token-cost management & cost alerts",
+      "Automations maintained as tools change",
       "Monthly optimisation + new agents",
     ],
   },

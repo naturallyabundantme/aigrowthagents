@@ -10,11 +10,11 @@ import { Button } from "@/components/ui/button";
 const faqs = [
   {
     q: "What exactly happens in the Agent Audit / Diagnostic session?",
-    a: "It's a free 60-minute needs analysis. We walk through your current workflows, tools, and bottlenecks, then map out where AI agents would save you the most time. You'll get a clear, no-jargon picture of what's possible and a rough ROI estimate — whether or not you become a client.",
+    a: "It's a free 60-minute needs analysis. We walk through your current workflows, tools, and bottlenecks, then map out where AI agents and automations would save you the most time. You'll get a clear, no-jargon picture of what's possible and a rough ROI estimate — whether or not you become a client.",
   },
   {
     q: "How is this different from just using ChatGPT or an automation tool?",
-    a: "Those are tools you have to learn, build, and maintain yourself. Growth Monster is a managed service — we do the building, the maintenance, the quality control, and the cost management. You get the benefits of AI without adding another thing to your team's plate.",
+    a: "Those are tools you have to learn, build, and maintain yourself. Growth Monster is a managed service — we do the building, the connecting, the maintenance, and the quality control. You get the benefits of AI without adding another thing to your team's plate.",
   },
   {
     q: "What tools and platforms do your agents connect to?",
@@ -38,7 +38,7 @@ const faqs = [
   },
   {
     q: "Do I need to be tech-savvy?",
-    a: "Not at all. That's the entire premise — you don't need to understand AI, token costs, or automation logic. You tell us the outcomes you want; we handle the rest and report back in plain English.",
+    a: "Not at all. That's the entire premise — you don't need to understand AI, automation logic, or API connections. You tell us the outcomes you want; we handle the rest and report back in plain English.",
   },
 ];
 
@@ -56,12 +56,12 @@ const objections = [
   {
     fear: '"I don\'t know which agents I actually need."',
     answer:
-      "That's what the Agent Audit solves. You'll leave it knowing exactly which agents earn their keep in your business — no guessing, no overspend.",
+      "That's what the Agent Audit solves. You'll leave it knowing exactly which agents earn their keep in your business — no guessing.",
   },
   {
     fear: '"What if it\'s too expensive?"',
     answer:
-      "Most clients save more in reclaimed hours than the subscription costs — often within the first month. And with token costs managed for you, there are no surprise bills pushing the price up.",
+      "Most clients save more in reclaimed hours than the subscription costs — often within the first month. It's a flat monthly rate with no surprise bills, so the cost stays predictable.",
   },
 ];
 
@@ -71,7 +71,7 @@ export function FaqSection() {
       <div className="mx-auto max-w-4xl px-6 lg:px-10">
         <div className="text-center">
           <span className="text-sm font-semibold uppercase tracking-widest text-brand">
-            Questions &amp; concerns
+            Questions & concerns
           </span>
           <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">
             The honest answers

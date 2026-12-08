@@ -48,7 +48,7 @@ export function QualitySection() {
                 "Confidently wrong numbers in a proposal",
                 "Off-brand tone or voice in outbound messages",
                 "Agents drifting from their original behaviour",
-                "No-one noticing when something breaks",
+                "An automation quietly breaking with no-one noticing",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-3 text-background/80">
                   <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand text-xs font-black text-brand-foreground">

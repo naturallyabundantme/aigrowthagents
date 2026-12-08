@@ -6,17 +6,17 @@ export function ProblemSection() {
     {
       icon: "🌀",
       title: "AI tools promise the world — and underdeliver",
-      body: "You've bought the subscriptions, watched the demos, and read the threads. But nobody on your team has the time or expertise to actually build, tune, and maintain working AI agents.",
+      body: "You've bought the subscriptions, watched the demos, read the threads. But nobody on your team has the time or expertise to actually build, connect, and maintain working AI agents.",
     },
     {
       icon: "⏳",
       title: "Your team is drowning in busywork",
-      body: "Inbox triage, meeting notes, lead research, report drafting, scheduling. The work that actually grows your business keeps getting pushed to next week.",
+      body: "Inbox triage, meeting notes, lead research, report drafting, scheduling. The average sales rep spends only about two hours a day actually selling — the rest is admin (HubSpot, State of Sales).",
     },
     {
-      icon: "💸",
-      title: "Token costs are a black box",
-      body: "You've got no idea what your AI spend is doing. One runaway agent can quietly burn hundreds of dollars a week before anyone notices.",
+      icon: "🧩",
+      title: "Nothing is connected",
+      body: "Your CRM talks to your email but not your docs. Your automations break every time a tool updates. The pieces are there, but nobody's joined them up into a system.",
     },
     {
       icon: "🤖",
@@ -24,9 +24,9 @@ export function ProblemSection() {
       body: "A bot drafted a client email that sounded wrong. An agent hallucinated a figure into a proposal. So everything AI touches still gets checked by hand — defeating the purpose.",
     },
     {
-      icon: "🧩",
-      title: "Nothing is connected",
-      body: "Your CRM talks to your email but not your docs. Your automations break every time a tool updates. The pieces are there, but nobody's joined them up.",
+      icon: "🛠️",
+      title: "There's no-one to maintain it",
+      body: "An automation that worked in week one silently breaks in week six. No-one notices until a lead slips through. Keeping AI running is a job — and no-one on your team owns it.",
     },
     {
       icon: "🚪",
@@ -45,11 +45,12 @@ export function ProblemSection() {
           <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">
             You don't have an AI problem.
             <br />
-            <span className="text-muted-foreground">You have a management problem.</span>
+            <span className="text-muted-foreground">You have a setup-and-management problem.</span>
           </h2>
           <p className="mt-6 text-lg text-muted-foreground">
-            The technology works. What's missing is someone to build it properly, keep it honest,
-            and run it like it's theirs.
+            The technology works — generative AI could unlock an estimated $4.4 trillion in annual
+            value globally (McKinsey, 2023). What's missing is someone to build it properly, connect
+            it, and run it like it's theirs.
           </p>
         </div>
 

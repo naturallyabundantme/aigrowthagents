@@ -34,7 +34,7 @@ const plans: Plan[] = [
       "Warm conversations booked automatically",
       "Clear reporting on what's working",
       "Human fact-checking & approvals on every output",
-      "Token-cost management & reporting built in",
+      "Automations set up and maintained for you",
     ],
   },
   {
@@ -90,9 +90,9 @@ export function PricingSection() {
             <span className="text-muted-foreground">A pod for every stage of growth.</span>
           </h2>
           <p className="mt-6 text-lg text-muted-foreground">
-            No per-seat fees. No surprise token bills. Just a flat monthly rate that covers
-            building, running, and optimising your entire AI operation — so you see outcomes, not
-            overhead. Prices in AUD ex GST.
+            No per-seat fees. No surprise bills. Just a flat monthly rate that covers building,
+            running, and maintaining your entire AI operation — so you see outcomes, not overhead.
+            Prices in AUD ex GST.
           </p>
         </div>
 
