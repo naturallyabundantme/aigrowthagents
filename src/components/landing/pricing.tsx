@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 type Plan = {
   name: string;
   tagline: string;
-  /** headline price, e.g. "1,800" or "Custom" */
+  /** headline price, e.g. "1,800" */
   price: string;
   /** optional prefix such as "from" */
   pricePrefix?: string;
@@ -29,10 +29,10 @@ const plans: Plan[] = [
     featured: false,
     headline: "A steady stream of qualified leads.",
     includes: [
-      "Always-on LinkedIn & email outreach that books meetings",
-      "Prospect enrichment & personalised multi-step sequences",
-      "Warm replies routed to the right person and booked automatically",
-      "Clear reporting on reply rates, pipeline & where leads stall",
+      "Always-on outreach that fills your calendar",
+      "Personalised, multi-step sequences that get replies",
+      "Warm conversations booked automatically",
+      "Clear reporting on what's working",
       "Human fact-checking & approvals on every output",
       "Token-cost management & reporting built in",
     ],
@@ -49,10 +49,9 @@ const plans: Plan[] = [
     headline: "Qualified appointments booked on autopilot.",
     includes: [
       "Everything in Starter, plus:",
-      "Blogs, lead magnets, newsletters & outbound copy on tap",
-      "A live content calendar planned around your goals",
-      "Social media scheduling & engagement across your channels",
-      "Scripts, editing & graphic design produced for you",
+      "A content engine that runs while you sleep",
+      "A live calendar planned around your goals",
+      "Social posts, scripts & creative produced for you",
       "Performance reporting on what's driving attention",
       "Priority human-in-the-loop approvals",
     ],
@@ -65,33 +64,14 @@ const plans: Plan[] = [
     cadence: "/month",
     setup: "$2,500 setup — waived on a 3-month term",
     featured: false,
-    note: "Fair use: 40–60 ad creatives/mo & 2 ad accounts — add-on available.",
+    note: "Fair use applies — add-on available.",
     headline: "Custom outcomes — whatever your operation needs.",
     includes: [
       "Everything in Growth, plus:",
-      "Meta & Google ads managed for you — targeting, pacing, ROAS",
-      "Scroll-stopping ad creative planned from your winning hooks",
-      "On-brand ad copy, video scripts & landing-page headlines",
-      "Static ads, carousels & variations produced at scale",
+      "Meta & Google ads managed end-to-end",
+      "Scroll-stopping creative built from your winning hooks",
+      "On-brand copy, scripts & variations at scale",
       "Live ad performance & spend reporting",
-    ],
-  },
-  {
-    name: "Custom",
-    tagline: "Unlimited agents as required",
-    price: "6,800",
-    pricePrefix: "from",
-    cadence: "/month",
-    setup: "Bespoke build — scoped per project",
-    featured: false,
-    headline: "A fulfilment engine that runs your entire operation.",
-    includes: [
-      "Unlimited agents built & managed as you need them",
-      "A personal assistant agent for every team member",
-      "Role-specific automations across every department",
-      "Fulfilment, ops & backend system agents",
-      "Dedicated build team & quarterly roadmap",
-      "New agents rolled out as your needs evolve",
     ],
   },
 ];
@@ -116,14 +96,14 @@ export function PricingSection() {
           </p>
         </div>
 
-        <div className="mt-16 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-16 grid gap-6 md:grid-cols-3">
           {plans.map((p) => (
             <div
               key={p.name}
               className={cn(
                 "relative flex flex-col rounded-3xl border p-7",
                 p.featured
-                  ? "border-brand bg-brand/5 shadow-xl shadow-brand/10 ring-2 ring-brand/40 xl:-mt-4 xl:mb-4"
+                  ? "border-brand bg-brand/5 shadow-xl shadow-brand/10 ring-2 ring-brand/40 md:-mt-4 md:mb-4"
                   : "border-border bg-card",
               )}
             >
