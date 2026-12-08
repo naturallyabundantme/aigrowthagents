@@ -5,18 +5,16 @@ import { cn } from "@/lib/utils";
 type Plan = {
   name: string;
   tagline: string;
-  /** headline price, e.g. "1,675" or "Custom" */
+  /** headline price, e.g. "1,800" or "Custom" */
   price: string;
   /** optional prefix such as "from" */
   pricePrefix?: string;
   cadence: string;
   setup: string;
-  personalAgents: string;
-  businessAgents: string;
-  businessNote: string;
   featured: boolean;
   badge?: string;
   note?: string;
+  headline: string;
   includes: string[];
 };
 
@@ -24,89 +22,75 @@ const plans: Plan[] = [
   {
     name: "Starter",
     tagline: "Outreach + social media, fully managed",
-    price: "1,675",
+    price: "1,800",
     pricePrefix: "from",
     cadence: "/month",
     setup: "$750 setup — waived on a 3-month term",
-    personalAgents: "2",
-    businessAgents: "6",
-    businessNote: "5 specialists + 1 coordinator",
     featured: false,
+    headline: "A consistent pipeline of warm conversations.",
     includes: [
-      "2 personal assistant agents",
-      "Agent Coordinator (pod lead) — sprints, brand voice, results",
-      "Outreach Agent — LinkedIn Sales Navigator & email sequences",
-      "Social Media Agent — scheduling, engagement, trend adaptation",
-      "Content Creation Agent — blogs, lead magnets, outbound copy",
-      "Lead Management Agent — CRM stages, warm-reply routing, booking",
-      "Performance Management Agent — reply rates & pipeline velocity",
-      "Human fact-checking & approvals on all outputs",
-      "Token-cost management & reporting",
+      "Always-on LinkedIn & email outreach that books meetings",
+      "Social media presence that stays active without your time",
+      "Fresh content — blogs, lead magnets, outbound copy",
+      "Warm replies routed to the right person and booked automatically",
+      "Clear reporting on reply rates, pipeline & where leads stall",
+      "Human fact-checking & approvals on every output",
+      "Token-cost management & reporting built in",
     ],
   },
   {
     name: "Growth",
     tagline: "Ads + content + creative studio",
-    price: "3,150",
+    price: "3,400",
     pricePrefix: "from",
     cadence: "/month",
     setup: "$1,500 setup — waived on a 3-month term",
-    personalAgents: "5",
-    businessAgents: "9",
-    businessNote: "8 specialists + 1 coordinator",
     featured: true,
     badge: "Most popular",
     note: "Fair use: 40–60 ad creatives/mo & 2 ad accounts — add-on available.",
+    headline: "A full growth engine filling your funnel with qualified leads.",
     includes: [
-      "5 personal assistant agents",
-      "Everything in Starter, plus the Paid Media & Creative Pod:",
-      "Ad Management Agent — Meta & Google, targeting, pacing, ROAS",
-      "Creative Director Agent — hooks, angles & production briefs",
-      "Editor Agent — ad copy, video scripts, landing headlines, compliance",
-      "Graphic Designer Agent — statics, carousels & variations at scale",
-      "Content Calendar & Performance Reporter Agent",
+      "Everything in Starter, plus:",
+      "Meta & Google ads managed for you — targeting, pacing, ROAS",
+      "Scroll-stopping ad creative planned from your winning hooks",
+      "On-brand ad copy, video scripts & landing-page headlines",
+      "Static ads, carousels & variations produced at scale",
+      "A live content calendar & performance reporting",
       "Priority human-in-the-loop approvals",
     ],
   },
   {
     name: "Scale",
     tagline: "Fulfilment & backend system agents",
-    price: "5,200",
+    price: "5,400",
     pricePrefix: "from",
     cadence: "/month",
     setup: "$2,500 setup — waived on a 3-month term",
-    personalAgents: "Up to 10",
-    businessAgents: "13+",
-    businessNote: "12+ specialists + 1 master coordinator",
     featured: false,
+    headline: "A back office that runs itself, from onboarding to reporting.",
     includes: [
-      "Up to 10 personal assistant agents",
       "Everything in Growth, plus:",
-      "Client Fulfilment & Onboarding Pod — kickoffs, milestones, deliverable QA",
-      "Backend Automation Pod — CRM sync, data routing, integrations",
-      "Operations & Reporting Pod — status updates, SLAs, dashboards",
-      "Master coordinator & dedicated automation lead",
-      "Fortnightly strategy sessions",
+      "Automated client onboarding, milestones & deliverable QA",
+      "Backend automation — CRM sync, data routing & integrations",
+      "Live ops dashboards, status updates & SLAs",
+      "Fortnightly strategy sessions with a dedicated automation lead",
     ],
   },
   {
     name: "Custom",
     tagline: "Ops, fulfilment & team empowerment",
-    price: "6,500",
+    price: "6,800",
     pricePrefix: "from",
     cadence: "/month",
     setup: "Bespoke build — scoped per project",
-    personalAgents: "Unlimited",
-    businessAgents: "Custom",
-    businessNote: "Bespoke multi-pod architecture",
     featured: false,
+    headline: "An AI operation built around your exact workflows.",
     includes: [
-      "Unlimited / custom personal agents",
-      "Client Fulfilment & Onboarding Pod — kickoffs, milestones, deliverable QA",
-      "Team Empowerment & Ops Pod — SOPs, action-item routing, knowledge base",
-      "Role-specific personal agents across departments",
-      "Dedicated build team",
-      "Quarterly roadmap & new-agent rollout",
+      "Unlimited personal assistant agents for every team member",
+      "SOPs built, action-items routed, & a living knowledge base",
+      "Role-specific agents across every department",
+      "Dedicated build team & quarterly roadmap",
+      "New agents rolled out as your needs evolve",
     ],
   },
 ];
@@ -125,9 +109,9 @@ export function PricingSection() {
             <span className="text-muted-foreground">A pod for every stage of growth.</span>
           </h2>
           <p className="mt-6 text-lg text-muted-foreground">
-            No per-agent fees. No surprise token bills. Just a flat monthly rate that covers
-            building, running, and optimising your entire AI operation — from your first outbound
-            agent to a full multi-pod growth department. Prices in AUD ex GST.
+            No per-seat fees. No surprise token bills. Just a flat monthly rate that covers
+            building, running, and optimising your entire AI operation — so you see outcomes, not
+            overhead. Prices in AUD ex GST.
           </p>
         </div>
 
@@ -164,13 +148,8 @@ export function PricingSection() {
               </div>
               <p className="mt-2 text-xs text-muted-foreground">{p.setup}</p>
 
-              {/* Agent counts */}
-              <div className="mt-5 grid grid-cols-2 gap-2 rounded-xl border border-border/70 bg-background/60 p-3">
-                <Count label="Personal agents" value={p.personalAgents} />
-                <Count label="Business agents" value={p.businessAgents} />
-              </div>
-              <p className="mt-2 text-center text-[11px] text-muted-foreground/80">
-                {p.businessNote}
+              <p className="mt-5 rounded-lg bg-brand/10 px-3 py-2.5 text-sm font-semibold text-foreground">
+                {p.headline}
               </p>
 
               <Button
@@ -188,7 +167,7 @@ export function PricingSection() {
 
               <ul className="mt-6 space-y-3 text-sm">
                 {p.includes.map((f, i) => {
-                  const isHeading = f.startsWith("Everything in") || f.startsWith("Unlimited");
+                  const isHeading = f.startsWith("Everything in");
                   return (
                     <li
                       key={i}
@@ -216,19 +195,10 @@ export function PricingSection() {
         </div>
 
         <p className="mt-10 text-center text-sm text-muted-foreground">
-          Not sure which pod you need? The Agent Audit answers that for you — we'll map the right
-          agents to your actual workflows and recommend the right tier.
+          Not sure which tier you need? The Agent Audit answers that for you — we'll map the right
+          outcomes to your actual workflows and recommend the right plan.
         </p>
       </div>
     </section>
-  );
-}
-
-function Count({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="flex flex-col items-center text-center">
-      <span className="font-display text-lg font-bold text-brand">{value}</span>
-      <span className="text-[11px] uppercase tracking-wide text-muted-foreground">{label}</span>
-    </div>
   );
 }
