@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 const faqs = [
   {
     q: "What exactly happens in the Agent Audit / Diagnostic session?",
-    a: "It's a free 30-minute needs analysis. We walk through your current workflows, tools, and bottlenecks, then map out where AI agents would save you the most time. You'll get a clear, no-jargon picture of what's possible and a rough ROI estimate — whether or not you become a client.",
+    a: "It's a free 60-minute needs analysis. We walk through your current workflows, tools, and bottlenecks, then map out where AI agents would save you the most time. You'll get a clear, no-jargon picture of what's possible and a rough ROI estimate — whether or not you become a client.",
   },
   {
     q: "How is this different from just using ChatGPT or an automation tool?",

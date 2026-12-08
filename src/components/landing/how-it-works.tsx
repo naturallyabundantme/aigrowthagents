@@ -6,7 +6,7 @@ const steps = [
     num: "01",
     title: "Diagnose",
     tagline: "Your Agent Audit session",
-    body: "We run a 30-minute Agent Diagnostic — a proper needs analysis. We map your workflows, find where AI saves the most time, and spot the quick wins. You leave with a clear picture of what's possible, whether or not you sign on.",
+    body: "We run a 60-minute Agent Diagnostic — a proper needs analysis. We map your workflows, find where AI saves the most time, and spot the quick wins. You leave with a clear picture of what's possible, whether or not you sign on.",
     points: [
       "Workflow audit across your tools",
       "Honest ROI estimate per agent",

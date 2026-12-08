@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { WAVING_MONSTER_LOGO_URL } from "@/lib/brand";
 import {
   AUDIT_CALENDAR_ID,
   AUDIT_LOCATION_ID,
@@ -158,7 +159,7 @@ export function BookingSection() {
             Agent Diagnostic.
           </h2>
           <p className="mt-6 max-w-md text-lg text-background/75">
-            A 30-minute needs analysis. We map your workflows, find your quick wins, and tell you
+            A 60-minute needs analysis. We map your workflows, find your quick wins, and tell you
             exactly which agents will move the needle — no pressure, no jargon, no obligation.
           </p>
 
@@ -189,22 +190,38 @@ export function BookingSection() {
         {/* Form */}
         <div className="rounded-3xl border border-background/15 bg-background p-8 text-foreground md:p-10">
           {submitted ? (
-            <div className="flex h-full flex-col items-center justify-center text-center">
-              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-brand text-3xl">
-                ✓
+            <div className="flex h-full flex-col items-center justify-center py-6 text-center">
+              <div className="relative">
+                <img
+                  src={WAVING_MONSTER_LOGO_URL}
+                  alt="Growth Monster"
+                  className="h-24 w-24 rounded-full object-cover ring-4 ring-brand shadow-xl"
+                />
+                <span className="absolute -bottom-1 -right-1 flex h-8 w-8 items-center justify-center rounded-full bg-brand text-sm font-black text-brand-foreground shadow">
+                  ✓
+                </span>
               </div>
-              <h3 className="mt-6 font-display text-2xl font-bold">You're booked in.</h3>
-              <p className="mt-3 text-muted-foreground">
-                We've sent a confirmation to your email with the calendar invite for your 30-minute
+              <h3 className="mt-6 font-display text-2xl font-bold">You're booked in!</h3>
+              <p className="mt-3 max-w-sm text-muted-foreground">
+                We've sent a confirmation to your email with the calendar invite for your 60-minute
                 Agent Diagnostic. Talk soon.
               </p>
             </div>
           ) : (
             <>
-              <h3 className="font-display text-xl font-bold">Claim your Agent Audit</h3>
-              <p className="mt-2 text-sm text-muted-foreground">
-                Pick a time that suits — live availability below.
-              </p>
+              <div className="flex items-center gap-3">
+                <img
+                  src={WAVING_MONSTER_LOGO_URL}
+                  alt="Growth Monster"
+                  className="h-11 w-11 rounded-full object-cover ring-2 ring-brand/60"
+                />
+                <div>
+                  <h3 className="font-display text-xl font-bold">Claim your Agent Audit</h3>
+                  <p className="text-xs text-muted-foreground">
+                    Free 60-minute diagnostic session • Live availability
+                  </p>
+                </div>
+              </div>
 
               {/* Availability — date + slot */}
               <div className="mt-6 space-y-4">

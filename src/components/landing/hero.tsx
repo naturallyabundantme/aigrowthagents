@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { WAVING_MONSTER_LOGO_URL } from "@/lib/brand";
 
 const heroImage =
   "https://vibe.filesafe.space/1796180116530588750/assets/bf5a6ce5-f0d1-4d00-b2d0-3474169fbfbb.png";
@@ -30,10 +31,14 @@ export function HeroSection() {
       </div>
 
       <div className="relative mx-auto flex max-w-7xl flex-col items-start gap-8 px-6 py-24 md:py-36 lg:px-10">
-        <span className="inline-flex items-center gap-2 rounded-full border border-brand/40 bg-brand/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-brand">
-          <span className="h-1.5 w-1.5 rounded-full bg-brand" />
-          Growth Monster — AI Growth Agents
-        </span>
+        <div className="inline-flex items-center gap-2.5 rounded-full border border-brand/40 bg-brand/10 py-1.5 pr-4 pl-1.5 text-xs font-semibold uppercase tracking-widest text-brand backdrop-blur-sm">
+          <img
+            src={WAVING_MONSTER_LOGO_URL}
+            alt="Growth Monster mascot"
+            className="h-7 w-7 rounded-full object-cover ring-1 ring-brand/50"
+          />
+          <span>Growth Monster — AI Growth Agents</span>
+        </div>
 
         <div className="max-w-3xl">
           <h1 className="font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
@@ -51,12 +56,12 @@ export function HeroSection() {
           <Button
             size="lg"
             onClick={scrollToBooking}
-            className="bg-brand text-brand-foreground hover:bg-brand-glow h-12 rounded-lg px-8 text-base font-bold shadow-lg shadow-brand/20"
+            className="h-12 rounded-lg bg-brand px-8 text-base font-bold text-brand-foreground shadow-lg shadow-brand/20 hover:bg-brand-glow"
           >
             Book Your Free Agent Audit →
           </Button>
           <span className="text-sm text-background/60">
-            A 30-minute Agent Diagnostic session. No card, no commitment.
+            A 60-minute Agent Diagnostic session. No card, no commitment.
           </span>
         </div>
 

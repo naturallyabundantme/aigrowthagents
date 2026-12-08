@@ -1,13 +1,16 @@
 import { scrollToBooking } from "./hero";
+import { WAVING_MONSTER_LOGO_URL } from "@/lib/brand";
 
 export function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10">
-        <a href="#top" className="flex items-center gap-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand font-display text-lg font-black text-brand-foreground">
-            GM
-          </span>
+        <a href="#top" className="flex items-center gap-3">
+          <img
+            src={WAVING_MONSTER_LOGO_URL}
+            alt="Growth Monster"
+            className="h-10 w-10 rounded-full object-cover ring-2 ring-brand/60"
+          />
           <span className="font-display text-lg font-bold tracking-tight text-foreground">
             Growth Monster
           </span>
