@@ -46,7 +46,7 @@ const plans: Plan[] = [
     setup: "$1,500 setup — waived on a 3-month term",
     featured: true,
     badge: "Most popular",
-    headline: "A content engine that keeps you everywhere.",
+    headline: "A steady stream of qualified leads, not just content.",
     includes: [
       "Everything in Starter, plus:",
       "Blogs, lead magnets, newsletters & outbound copy on tap",
@@ -66,7 +66,7 @@ const plans: Plan[] = [
     setup: "$2,500 setup — waived on a 3-month term",
     featured: false,
     note: "Fair use: 40–60 ad creatives/mo & 2 ad accounts — add-on available.",
-    headline: "Paid acquisition that fills your funnel with qualified leads.",
+    headline: "Sales appointments booked on autopilot.",
     includes: [
       "Everything in Growth, plus:",
       "Meta & Google ads managed for you — targeting, pacing, ROAS",
@@ -84,7 +84,7 @@ const plans: Plan[] = [
     cadence: "/month",
     setup: "Bespoke build — scoped per project",
     featured: false,
-    headline: "An AI operation built around your exact workflows.",
+    headline: "A fulfilment engine that runs your entire operation.",
     includes: [
       "Unlimited agents built & managed as you need them",
       "A personal assistant agent for every team member",
