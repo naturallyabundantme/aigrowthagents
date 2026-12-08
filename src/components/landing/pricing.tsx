@@ -27,7 +27,7 @@ const plans: Plan[] = [
     cadence: "/month",
     setup: "$750 setup — waived on a 3-month term",
     featured: false,
-    headline: "A consistent pipeline of warm conversations.",
+    headline: "A steady stream of qualified leads.",
     includes: [
       "Always-on LinkedIn & email outreach that books meetings",
       "Prospect enrichment & personalised multi-step sequences",
@@ -46,7 +46,7 @@ const plans: Plan[] = [
     setup: "$1,500 setup — waived on a 3-month term",
     featured: true,
     badge: "Most popular",
-    headline: "A steady stream of qualified leads, not just content.",
+    headline: "Qualified appointments booked on autopilot.",
     includes: [
       "Everything in Starter, plus:",
       "Blogs, lead magnets, newsletters & outbound copy on tap",
@@ -66,7 +66,7 @@ const plans: Plan[] = [
     setup: "$2,500 setup — waived on a 3-month term",
     featured: false,
     note: "Fair use: 40–60 ad creatives/mo & 2 ad accounts — add-on available.",
-    headline: "Sales appointments booked on autopilot.",
+    headline: "Custom outcomes — whatever your operation needs.",
     includes: [
       "Everything in Growth, plus:",
       "Meta & Google ads managed for you — targeting, pacing, ROAS",
