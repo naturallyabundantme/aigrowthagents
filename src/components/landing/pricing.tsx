@@ -175,6 +175,64 @@ export function PricingSection() {
           ))}
         </div>
 
+        {/* Enterprise / custom tier — sits underneath the subscription plans */}
+        <div className="relative mt-8 overflow-hidden rounded-3xl border border-brand/40 bg-foreground p-8 text-background shadow-xl shadow-brand/10 md:p-12">
+          <div className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-brand/15 blur-3xl" />
+          <div className="relative grid gap-10 md:grid-cols-[1.2fr_1fr] md:items-center">
+            <div>
+              <span className="inline-block rounded-full bg-brand px-4 py-1 text-xs font-bold uppercase tracking-wider text-brand-foreground">
+                Enterprise
+              </span>
+              <h3 className="mt-4 font-display text-2xl font-bold tracking-tight sm:text-3xl">
+                Custom agents, built around how your business actually runs.
+              </h3>
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-background/75">
+                Fulfilment, leadership, accounts, HR — whatever your operation needs, we design a
+                bespoke multi-pod architecture for it, set it up, and manage it for you with the
+                same human-in-the-loop quality promise.
+              </p>
+              <ul className="mt-6 grid gap-3 text-sm sm:grid-cols-2">
+                {[
+                  "Fulfilment & client delivery, automated end-to-end",
+                  "Leadership dashboards & reporting on tap",
+                  "Accounts & admin handled without the busywork",
+                  "HR & team enablement agents for every department",
+                  "A personal assistant agent for every team member",
+                  "Scoped, priced, and built around your workflows",
+                ].map((f) => (
+                  <li key={f} className="flex items-start gap-2.5">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand text-xs font-bold text-brand-foreground">
+                      ✓
+                    </span>
+                    <span className="text-background/85">{f}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-2xl border border-background/15 bg-background/5 p-6 md:p-8">
+              <p className="text-sm font-semibold uppercase tracking-widest text-brand">
+                Custom quote
+              </p>
+              <p className="mt-2 font-display text-4xl font-black">
+                From $6,500<span className="text-lg font-medium text-background/60">/month</span>
+              </p>
+              <p className="mt-2 text-sm text-background/70">
+                Scoped per build. Setup quoted with your plan.
+              </p>
+              <Button
+                size="lg"
+                onClick={scrollToBooking}
+                className="mt-6 h-12 w-full rounded-lg bg-brand text-base font-bold text-brand-foreground hover:bg-brand-glow"
+              >
+                Book your Agent Audit →
+              </Button>
+              <p className="mt-3 text-center text-xs text-background/60">
+                We'll scope your custom architecture in the session.
+              </p>
+            </div>
+          </div>
+        </div>
+
         <p className="mt-10 text-center text-sm text-muted-foreground">
           Not sure which tier you need? The Agent Audit answers that for you — we'll map the right
           outcomes to your actual workflows and recommend the right plan.
