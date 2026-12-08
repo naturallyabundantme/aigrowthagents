@@ -28,16 +28,15 @@ export function AgentTypesSection() {
               </h3>
             </div>
             <p className="mt-5 text-muted-foreground">
-              An AI assistant for each team member — their own chief of staff that learns how they
-              work and takes the busywork off their desk.
+              Every person gets their own AI assistant that learns how they work — so the busywork
+              disappears and they get their day back.
             </p>
             <ul className="mt-6 space-y-3">
               {[
-                "Inbox triage & smart drafting",
-                "Meeting summaries & action items",
-                "Research, scheduling, and follow-ups",
-                "Personalised to each person's role & style",
-                "Learns from corrections over time",
+                "Your team spends their day on real work, not admin",
+                "Replies, follow-ups & scheduling handled without lifting a finger",
+                "Drafts ready to approve — you stay in control, not buried in typing",
+                "Each assistant adapts to how that person actually works",
               ].map((f) => (
                 <li key={f} className="flex items-start gap-3 text-sm text-foreground">
                   <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand/15 text-xs font-bold text-brand">
@@ -60,17 +59,15 @@ export function AgentTypesSection() {
               </h3>
             </div>
             <p className="mt-5 text-muted-foreground">
-              Shared agents that run the business — the automations that touch multiple people,
-              tools, and workflows across your operation.
+              A coordinated team of AI agents that runs your growth — the work that touches the
+              whole business, not just one inbox.
             </p>
             <ul className="mt-6 space-y-3">
               {[
-                "Content creation — blogs, social, emails, ad copy",
-                "Ad management — campaign setup, monitoring & optimisation",
-                "SEO optimisation — research, on-page & tracking",
-                "Outreach — prospecting, sequencing & follow-ups",
-                "Lead routing & CRM enrichment",
-                "Cross-tool automation (CRM ↔ docs ↔ inbox)",
+                "A pipeline of warm conversations that books itself",
+                "Content, ads & outreach produced and shipped for you",
+                "Leads captured, enriched & routed to the right person",
+                "Your whole stack connected — no more copy-paste between tools",
               ].map((f) => (
                 <li key={f} className="flex items-start gap-3 text-sm text-foreground">
                   <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand/15 text-xs font-bold text-brand">
