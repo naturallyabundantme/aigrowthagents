@@ -12,6 +12,13 @@ import {
   submitCalendarBooking,
   type FreeSlotsResponse,
 } from "@/lib/booking";
+import {
+  postTrackingEvent,
+  getTrackingSessionId,
+  TRACKING_ID,
+  LOCATION_ID,
+  PROJECT_ID,
+} from "@/lib/tracking";
 
 const TEAM_SIZES = ["Just me", "2–10", "11–50", "51–200", "200+"];
 
@@ -134,6 +141,65 @@ export function BookingSection() {
           ...(tools ? [{ id: CUSTOM_FIELD_TOOLS, field_value: tools }] : []),
         ],
       });
+
+      // Post form tracking event to CRM
+      try {
+        const trackingPayload = {
+          type: "external_form_submission",
+          timestamp: Date.now(),
+          formId: "agent-diagnostic-booking-form",
+          formData: {
+            first_name: firstName,
+            last_name: lastName,
+            email,
+            phone,
+          },
+          formLabels: {
+            first_name: "First Name",
+            last_name: "Last Name",
+            email: "Work Email",
+            phone: "Phone Number",
+          },
+          url: window.location.href,
+          title: document.title,
+          path: window.location.pathname,
+          userAgent: navigator.userAgent,
+          trackingId: TRACKING_ID,
+          locationId: LOCATION_ID,
+          projectId: PROJECT_ID,
+          sessionId: getTrackingSessionId(),
+          properties: {
+            deviceType: /Mobile|Android|iPhone/i.test(navigator.userAgent) ? "mobile" : "desktop",
+            source: "ai_studio",
+            projectId: PROJECT_ID,
+            formName: "Agent Diagnostic Booking Form",
+          },
+        };
+
+        postTrackingEvent(trackingPayload, {
+          customFields: {
+            ...(teamSize
+              ? {
+                  [CUSTOM_FIELD_TEAM_SIZE]: {
+                    value: teamSize,
+                    label: "Team size",
+                  },
+                }
+              : {}),
+            ...(tools
+              ? {
+                  [CUSTOM_FIELD_TOOLS]: {
+                    value: tools,
+                    label: "Current tools",
+                  },
+                }
+              : {}),
+          },
+        });
+      } catch {
+        // Fire-and-forget — don't block user confirmation
+      }
+
       setSubmitted(true);
       toast.success("Audit booked — check your email for confirmation.");
       form.reset();
