@@ -2,51 +2,109 @@ import { scrollToBooking } from "./hero";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-const plans = [
+type Plan = {
+  name: string;
+  tagline: string;
+  /** headline price, e.g. "1,675" or "Custom" */
+  price: string;
+  /** optional prefix such as "from" */
+  pricePrefix?: string;
+  cadence: string;
+  setup: string;
+  personalAgents: string;
+  businessAgents: string;
+  businessNote: string;
+  featured: boolean;
+  badge?: string;
+  note?: string;
+  includes: string[];
+};
+
+const plans: Plan[] = [
   {
     name: "Starter",
-    price: "1,900",
+    tagline: "Launch your AI-powered outbound motion",
+    price: "1,675",
+    pricePrefix: "from",
     cadence: "/month",
-    tagline: "For solo operators & small teams",
+    setup: "$750 setup — waived on a 3-month term",
+    personalAgents: "2",
+    businessAgents: "5",
+    businessNote: "4 specialists + 1 coordinator",
     featured: false,
     includes: [
-      "Up to 5 personal assistant agents",
-      "2 team / business agents",
-      "Human fact-checking on all outputs",
+      "2 personal assistant agents",
+      "Agent Coordinator (pod lead) — sprints, brand voice, results",
+      "Content Creation Agent — blogs, lead magnets, outbound copy",
+      "Outreach Agent — LinkedIn Sales Navigator & email sequences",
+      "Lead Management Agent — CRM stages, warm-reply routing, booking",
+      "Performance Management Agent — reply rates & pipeline velocity",
+      "Human fact-checking & approvals on all outputs",
       "Token-cost management & reporting",
-      "Email & chat support",
-      "Monthly optimisation review",
     ],
   },
   {
     name: "Growth",
-    price: "3,900",
+    tagline: "Outbound + full paid ads & creative studio",
+    price: "3,150",
+    pricePrefix: "from",
     cadence: "/month",
-    tagline: "For growing teams that live in AI",
+    setup: "$1,500 setup — waived on a 3-month term",
+    personalAgents: "5",
+    businessAgents: "9",
+    businessNote: "8 specialists + 1 coordinator",
     featured: true,
+    badge: "Most popular",
+    note: "Fair use: 40–60 ad creatives/mo & 2 ad accounts — extra packs billed cleanly.",
     includes: [
-      "Up to 20 personal assistant agents",
-      "10 team / business agents",
+      "5 personal assistant agents",
+      "Everything in Starter, plus the Paid Media & Creative Pod:",
+      "Ad Management Agent — Meta & Google, targeting, pacing, ROAS",
+      "Creative Director Agent — hooks, angles & production briefs",
+      "Editor Agent — ad copy, video scripts, landing headlines, compliance",
+      "Graphic Designer Agent — statics, carousels & variations at scale",
       "Priority human-in-the-loop approvals",
-      "Advanced token-cost optimisation",
-      "Custom agent builds & automations",
-      "Dedicated automation lead",
-      "Fortnightly strategy sessions",
     ],
   },
   {
     name: "Scale",
-    price: "Custom",
-    cadence: "",
-    tagline: "For multi-team & enterprise",
+    tagline: "Omni-channel acquisition department",
+    price: "5,200",
+    pricePrefix: "from",
+    cadence: "/month",
+    setup: "$2,500 setup — waived on a 3-month term",
+    personalAgents: "Up to 10",
+    businessAgents: "13+",
+    businessNote: "12+ specialists + 1 master coordinator",
     featured: false,
     includes: [
-      "Unlimited personal & business agents",
-      "Custom integrations & API automations",
-      "Dedicated fact-checking team",
-      "SLA-backed response times",
-      "Quarterly roadmap & new agent rollout",
-      "On-site onboarding (where applicable)",
+      "Up to 10 personal assistant agents",
+      "Everything in Growth, plus:",
+      "Social Media Pod — scheduling, community/DM triage, trend adaptation",
+      "Events & Webinar Pod — promotion, reminders, attendance, follow-up booking",
+      "Fulfilment & backend system agents",
+      "Master coordinator & dedicated automation lead",
+      "Fortnightly strategy sessions",
+    ],
+  },
+  {
+    name: "Custom",
+    tagline: "Ops, fulfilment & team empowerment",
+    price: "6,500",
+    pricePrefix: "from",
+    cadence: "/month",
+    setup: "Bespoke build — scoped per project",
+    personalAgents: "Unlimited",
+    businessAgents: "Custom",
+    businessNote: "Bespoke multi-pod architecture",
+    featured: false,
+    includes: [
+      "Unlimited / custom personal agents",
+      "Client Fulfilment & Onboarding Pod — kickoffs, milestones, deliverable QA",
+      "Team Empowerment & Ops Pod — SOPs, action-item routing, knowledge base",
+      "Role-specific personal agents across departments",
+      "Dedicated build team",
+      "Quarterly roadmap & new-agent rollout",
     ],
   },
 ];
@@ -62,46 +120,62 @@ export function PricingSection() {
           <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">
             One simple subscription.
             <br />
-            <span className="text-muted-foreground">Everything managed for you.</span>
+            <span className="text-muted-foreground">A pod for every stage of growth.</span>
           </h2>
           <p className="mt-6 text-lg text-muted-foreground">
             No per-agent fees. No surprise token bills. Just a flat monthly rate that covers
-            building, running, and optimising your entire AI operation. Prices in AUD ex GST.
+            building, running, and optimising your entire AI operation — from your first outbound
+            agent to a full multi-pod growth department. Prices in AUD ex GST.
           </p>
         </div>
 
-        <div className="mt-16 grid gap-8 lg:grid-cols-3">
+        <div className="mt-16 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
           {plans.map((p) => (
             <div
               key={p.name}
               className={cn(
-                "relative flex flex-col rounded-3xl border p-8",
+                "relative flex flex-col rounded-3xl border p-7",
                 p.featured
-                  ? "border-brand bg-brand/5 shadow-xl shadow-brand/10 lg:-mt-4 lg:mb-4"
+                  ? "border-brand bg-brand/5 shadow-xl shadow-brand/10 ring-2 ring-brand/40 xl:-mt-4 xl:mb-4"
                   : "border-border bg-card",
               )}
             >
-              {p.featured && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-brand px-4 py-1 text-xs font-bold uppercase tracking-wider text-brand-foreground">
-                  Most popular
+              {p.badge && (
+                <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-brand px-4 py-1 text-xs font-bold uppercase tracking-wider text-brand-foreground">
+                  {p.badge}
                 </span>
               )}
+
               <h3 className="font-display text-xl font-bold text-foreground">{p.name}</h3>
               <p className="mt-1 text-sm text-muted-foreground">{p.tagline}</p>
-              <div className="mt-6 flex items-end gap-1">
-                <span className="font-display text-4xl font-black text-foreground">
-                  {p.price === "Custom" ? "Custom" : `$${p.price}`}
-                </span>
+
+              <div className="mt-5 flex items-end gap-1.5">
+                {p.pricePrefix && (
+                  <span className="pb-1.5 text-sm font-medium text-muted-foreground">
+                    {p.pricePrefix}
+                  </span>
+                )}
+                <span className="font-display text-4xl font-black text-foreground">${p.price}</span>
                 {p.cadence && (
-                  <span className="pb-1 text-sm text-muted-foreground">{p.cadence}</span>
+                  <span className="pb-1.5 text-sm text-muted-foreground">{p.cadence}</span>
                 )}
               </div>
+              <p className="mt-2 text-xs text-muted-foreground">{p.setup}</p>
+
+              {/* Agent counts */}
+              <div className="mt-5 grid grid-cols-2 gap-2 rounded-xl border border-border/70 bg-background/60 p-3">
+                <Count label="Personal agents" value={p.personalAgents} />
+                <Count label="Business agents" value={p.businessAgents} />
+              </div>
+              <p className="mt-2 text-center text-[11px] text-muted-foreground/80">
+                {p.businessNote}
+              </p>
 
               <Button
                 size="lg"
                 onClick={scrollToBooking}
                 className={cn(
-                  "mt-6 h-11 rounded-lg text-base font-bold",
+                  "mt-5 h-11 rounded-lg text-base font-bold",
                   p.featured
                     ? "bg-brand text-brand-foreground hover:bg-brand-glow"
                     : "bg-foreground text-background hover:bg-foreground/90",
@@ -110,25 +184,49 @@ export function PricingSection() {
                 Book your Agent Audit
               </Button>
 
-              <ul className="mt-8 space-y-3.5">
-                {p.includes.map((f) => (
-                  <li key={f} className="flex items-start gap-3 text-sm text-foreground">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand/15 text-xs font-bold text-brand">
-                      ✓
-                    </span>
-                    {f}
-                  </li>
-                ))}
+              <ul className="mt-6 space-y-3 text-sm">
+                {p.includes.map((f, i) => {
+                  const isHeading = f.startsWith("Everything in") || f.startsWith("Unlimited");
+                  return (
+                    <li
+                      key={i}
+                      className={cn(
+                        "flex items-start gap-2.5",
+                        isHeading && "font-semibold text-foreground",
+                      )}
+                    >
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand/15 text-xs font-bold text-brand">
+                        ✓
+                      </span>
+                      <span className={isHeading ? "" : "text-foreground/90"}>{f}</span>
+                    </li>
+                  );
+                })}
               </ul>
+
+              {p.note && (
+                <p className="mt-5 rounded-lg bg-brand/10 px-3 py-2 text-xs text-muted-foreground">
+                  {p.note}
+                </p>
+              )}
             </div>
           ))}
         </div>
 
         <p className="mt-10 text-center text-sm text-muted-foreground">
-          Not sure which plan? The Agent Audit answers that for you — we'll recommend the right fit
-          based on your actual workflows.
+          Not sure which pod you need? The Agent Audit answers that for you — we'll map the right
+          agents to your actual workflows and recommend the right tier.
         </p>
       </div>
     </section>
+  );
+}
+
+function Count({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="flex flex-col items-center text-center">
+      <span className="font-display text-lg font-bold text-brand">{value}</span>
+      <span className="text-[11px] uppercase tracking-wide text-muted-foreground">{label}</span>
+    </div>
   );
 }
