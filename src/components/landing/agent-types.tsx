@@ -65,11 +65,12 @@ export function AgentTypesSection() {
             </p>
             <ul className="mt-6 space-y-3">
               {[
+                "Content creation — blogs, social, emails, ad copy",
+                "Ad management — campaign setup, monitoring & optimisation",
+                "SEO optimisation — research, on-page & tracking",
+                "Outreach — prospecting, sequencing & follow-ups",
                 "Lead routing & CRM enrichment",
-                "Automated reporting & dashboards",
                 "Cross-tool automation (CRM ↔ docs ↔ inbox)",
-                "Knowledge base & SOP enforcement",
-                "Customer-facing responses & triage",
               ].map((f) => (
                 <li key={f} className="flex items-start gap-3 text-sm text-foreground">
                   <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand/15 text-xs font-bold text-brand">
