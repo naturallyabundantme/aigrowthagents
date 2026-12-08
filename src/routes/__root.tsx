@@ -90,6 +90,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         crossOrigin: "anonymous",
       },
       {
+        rel: "icon",
+        type: "image/png",
+        href: "https://vibe.filesafe.space/1796180116530588750/attachments/46591a4f-6d49-4fed-8dda-4d8aea83778f.png",
+      },
+      {
+        rel: "apple-touch-icon",
+        href: "https://vibe.filesafe.space/1796180116530588750/attachments/46591a4f-6d49-4fed-8dda-4d8aea83778f.png",
+      },
+      {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Roboto:wght@300;400;500;700&display=swap",
       },
