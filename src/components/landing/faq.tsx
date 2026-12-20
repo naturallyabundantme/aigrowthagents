@@ -40,6 +40,10 @@ const faqs = [
     q: "Do I need to be tech-savvy?",
     a: "Not at all. That's the entire premise — you don't need to understand AI, automation logic, or API connections. You tell us the outcomes you want; we handle the rest and report back in plain English.",
   },
+  {
+    q: "Can we run this in-house instead of having you manage it?",
+    a: "Yes. Our in-house build installs the full system inside your business, helps you hire the right people, trains your team, and sets up your agents so you can run it 100% yourself — typically up and running with your own team in 90 days. It starts with the same free Agent Audit, where we scope the install, the hires and the training plan.",
+  },
 ];
 
 const objections = [

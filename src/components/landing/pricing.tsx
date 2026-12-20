@@ -233,6 +233,67 @@ export function PricingSection() {
           </div>
         </div>
 
+        {/* In-house option — install, hire, train, hand over */}
+        <div className="relative mt-8 overflow-hidden rounded-3xl border border-border bg-card p-8 md:p-12">
+          <div className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-brand/15 blur-3xl" />
+          <div className="relative grid gap-10 md:grid-cols-[1.2fr_1fr] md:items-center">
+            <div>
+              <span className="inline-block rounded-full border border-brand/40 bg-brand/10 px-4 py-1 text-xs font-bold uppercase tracking-wider text-foreground">
+                Run it in-house
+              </span>
+              <h3 className="mt-4 font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                Want us to install the full system, hire and train your team, and set up your agents
+                — so you can run this 100% in-house?
+              </h3>
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
+                We build the whole operation inside your business, then hand the keys over. Your
+                people get trained on the same systems we run, with playbooks, SOPs and support
+                along the way — so the growth engine belongs to you, not us.
+              </p>
+              <ul className="mt-6 grid gap-3 text-sm sm:grid-cols-2">
+                {[
+                  "Full agent system installed in your business",
+                  "We help you hire the right people for it",
+                  "Hands-on training for your own team",
+                  "Playbooks, SOPs and documentation included",
+                  "Your agents set up, tuned and handed over",
+                  "Running in-house with your team in 90 days",
+                ].map((f) => (
+                  <li key={f} className="flex items-start gap-2.5">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand/15 text-xs font-bold text-brand">
+                      ✓
+                    </span>
+                    <span className="text-foreground/90">{f}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-2xl bg-foreground p-6 text-background md:p-8">
+              <p className="text-sm font-semibold uppercase tracking-widest text-brand">
+                90-day in-house build
+              </p>
+              <p className="mt-3 font-display text-2xl font-bold leading-tight">
+                Get your own growth agents set up and running in-house with your own team in 90
+                days.
+              </p>
+              <p className="mt-3 text-sm text-background/70">
+                Interested? It starts with the same free session — we'll scope the install, the
+                hires and the training plan with you.
+              </p>
+              <Button
+                size="lg"
+                onClick={scrollToBooking}
+                className="mt-6 h-12 w-full rounded-lg bg-brand text-base font-bold text-brand-foreground hover:bg-brand-glow"
+              >
+                Book your free Agent Audit today →
+              </Button>
+              <p className="mt-3 text-center text-xs text-background/60">
+                No card required. Scoped and quoted after the audit.
+              </p>
+            </div>
+          </div>
+        </div>
+
         <p className="mt-10 text-center text-sm text-muted-foreground">
           Not sure which tier you need? The Agent Audit answers that for you — we'll map the right
           outcomes to your actual workflows and recommend the right plan.
